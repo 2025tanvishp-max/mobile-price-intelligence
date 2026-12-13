@@ -1,0 +1,38 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#d93a22"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#140b0a"
+textColor = "#f3ecea"
+borderColor = "#3a201d"
+dataframeBorderColor = "#3a201d"
+dataframeHeaderBackgroundColor = "#1c0d0b"
+dataframeHeaderTextColor = "#d8c3bf"
+baseRadius = "2px"
+buttonRadius = "2px"
+font = "Space Grotesk"
+headingFont = "UnifrakturMaguntia"
+chartCategoricalColors = ["#7d5a55", "#ff4d2e"]
+
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-700-normal.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "UnifrakturMaguntia"
+url = "app/static/fonts/unifrakturmaguntia-latin-400-normal.woff2"
+weight = 400

@@ -1,0 +1,106 @@
+/* Mobile Price Intelligence: Gnomon background with a blackletter neon-red headline layout.
+   Selectors target Streamlit 1.68.0 (pinned in requirements.txt). */
+:root {
+  --ember: #ff4d2e; --blood: #b02a10; --ink: #f3ecea; --ash: #b9a6a3;
+  --neon: #ff2330; --glow: 0 0 6px rgba(255,35,48,.67), 0 0 22px rgba(255,16,32,.67), 0 0 60px rgba(255,16,32,.47);
+  --panel: rgba(9, 5, 5, .92); --line: #3a201d;
+}
+
+/* The canvas sits behind the app, so the app layers must be see-through */
+body { background: #000; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent; }
+#gnomon { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
+  opacity: .68;  /* dimmed so text stays readable over the brightest light */
+  background: radial-gradient(ellipse at 85% 0%, #5c0f00 0%, #1a0400 35%, #000 70%); }
+[data-testid="stAppViewContainer"] { position: relative; z-index: 1; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { max-width: 1120px; padding-top: 4.5rem; padding-bottom: 5rem; }
+
+/* Header */
+.mpi-title { font-family: "UnifrakturMaguntia", serif !important; font-weight: 400 !important;
+  font-size: clamp(3.2rem, 10vw, 8rem) !important; line-height: 1.02 !important; letter-spacing: 0 !important;
+  margin: 0; padding: 0 0 .05em; color: var(--neon); text-shadow: var(--glow); }
+.mpi-title span { display: block; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {
+  color: #d6c6c3; opacity: 1; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; }
+
+/* Tabs as a frosted glass pill */
+[data-testid="stTabs"] [role="tablist"] { display: inline-flex; width: fit-content !important; gap: 4px; padding: 5px;
+  margin: 1.2rem 0 1rem; border-radius: 64px; background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: none; }
+[data-testid="stTabs"] [role="tablist"]::after { display: none; }
+[data-testid="stTab"] { height: 42px; padding: 0 1.4rem; border-radius: 64px; transition: background .25s, color .25s; }
+[data-testid="stTab"] p { font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+[data-testid="stTab"]:hover { background: rgba(255,255,255,.09); }
+[data-testid="stTab"][aria-selected="true"] { background: var(--ink); }
+[data-testid="stTab"][aria-selected="true"] p { color: #100504; }
+[data-testid="stTab"]:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+[data-testid="stTabs"] [data-rac][class*="SelectionIndicator"],
+[data-testid="stTabs"] .react-aria-SelectionIndicator { display: none; }
+
+/* Section headings and body copy */
+[data-testid="stMain"] h3 { font-family: "UnifrakturMaguntia", serif; font-weight: 400; letter-spacing: 0;
+  font-size: clamp(1.9rem, 4.2vw, 2.8rem); color: var(--neon); text-shadow: var(--glow); }
+
+/* Panels with corner brackets */
+.st-key-panel_table, .st-key-panel_chart, .st-key-panel_why, .st-key-panel_specs, .st-key-panel_result {
+  position: relative; padding: 1.4rem; background: var(--panel); border: 1px solid var(--line); }
+[class*="st-key-panel_"]::before, [class*="st-key-panel_"]::after {
+  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; }
+[class*="st-key-panel_"]::before { top: -1px; left: -1px; border-top: 2px solid var(--ember); border-left: 2px solid var(--ember); }
+[class*="st-key-panel_"]::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--ember); border-right: 2px solid var(--ember); }
+
+/* Selected-model banner and method note (st.success / st.info) */
+[data-testid="stAlertContainer"] { background: rgba(176,42,16,.2); border-left: 3px solid var(--ember); border-radius: 2px; }
+[data-testid="stAlertContainer"] p { color: var(--ink); }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+  background: rgba(255,255,255,.04); border-left-color: #6b4a47; }
+
+/* Sliders: thin rail, square handle */
+[data-testid="stSlider"] [data-testid="stWidgetLabel"] p {
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
+/* Keep the floating value (for example 512 at the minimum) clear of the label */
+[data-testid="stSlider"] [data-testid="stWidgetLabel"] { margin-bottom: 1.4rem; }
+[data-testid="stSliderThumbValue"] { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 1.1rem; color: var(--ink); }
+[data-testid="stSlider"] [data-orientation] > [data-rac][style*="left"] {
+  width: 10px; height: 22px; border-radius: 0; background: var(--ink); box-shadow: 0 0 0 3px var(--blood); }
+
+/* Predict button */
+[data-testid="stButton"] button { position: relative; overflow: hidden; min-height: 58px; border: 0;
+  border-radius: 64px; background: var(--ink); color: #100504; transition: transform .2s, box-shadow .2s; }
+[data-testid="stButton"] button p { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+[data-testid="stButton"] button::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255,77,46,.55), transparent); transform: skewX(-20deg);
+  transition: left .6s ease; }
+[data-testid="stButton"] button:hover { background: #fff; color: #100504; transform: translateY(-2px);
+  box-shadow: 0 10px 34px rgba(255,77,46,.3); }
+[data-testid="stButton"] button:hover::after { left: 115%; }
+[data-testid="stButton"] button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; color: #100504; }
+
+/* Prediction result */
+[data-testid="stMetricLabel"] p { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { font-family: "UnifrakturMaguntia", serif; font-weight: 400;
+  font-size: clamp(4.5rem, 15vw, 10rem); line-height: 1.1; letter-spacing: 0; color: var(--neon); text-shadow: var(--glow); }
+.mpi-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.mpi-scale li { margin: 0 !important; padding: .7rem 0 0 !important; border-top: 3px solid var(--line); color: var(--ash);
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.mpi-scale li[aria-current="true"] { border-top-color: var(--ember); color: var(--ink); font-weight: 700; }
+
+/* One-time entrance */
+@keyframes mpi-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.mpi-title, [data-testid="stTabs"] [role="tablist"], [class*="st-key-panel_"] {
+  animation: mpi-rise .55s cubic-bezier(.2,.8,.2,1) both; }
+[data-testid="stTabs"] [role="tablist"] { animation-delay: .08s; }
+[class*="st-key-panel_"] { animation-delay: .15s; }
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding-left: 1rem; padding-right: 1rem; }
+  .st-key-panel_table, .st-key-panel_chart, .st-key-panel_why, .st-key-panel_specs, .st-key-panel_result { padding: .9rem; }
+  [data-testid="stTab"] { padding: 0 .8rem; }
+  [data-testid="stTab"] p { font-size: .68rem; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mpi-title, [data-testid="stTabs"] [role="tablist"], [class*="st-key-panel_"] { animation: none; }
+  [data-testid="stButton"] button, [data-testid="stButton"] button::after { transition: none; }
+}

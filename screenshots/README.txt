@@ -1,0 +1,1 @@
+Capture genuine screenshots after running Streamlit. Save model_comparison.png and price_predictor.png here. No fabricated screenshots are included.
